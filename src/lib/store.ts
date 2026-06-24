@@ -8,6 +8,8 @@ export const defaultUserState: AppUserState = {
   streakDays: 0,
   lastStudyDate: '',
   todayTasksCompleted: [],
+  chineseReviewDate: '',
+  mathPracticeDate: '',
   charactersReviewed: 0,
   reviewedCharacterIds: [],
   mathProblemsSolved: 0,
@@ -84,24 +86,42 @@ export function completeTodayTask(state: AppUserState, taskId: string): AppUserS
 
 export function isTodayTaskCompleted(state: AppUserState, taskId: string): boolean {
   const today = getTodayStr();
-  const taskKey = `${today}:${taskId}`;
-  return state.todayTasksCompleted.includes(taskKey);
+  switch (taskId) {
+    case 'task-chinese':
+      return state.chineseReviewDate === today;
+    case 'task-math':
+      return state.mathPracticeDate === today;
+    case 'task-reading':
+      return state.readingRecords.some(r => r.date === today);
+    default:
+      return state.todayTasksCompleted.includes(`${today}:${taskId}`);
+  }
 }
 
 export function addCharacterReviewed(state: AppUserState, charId: string): AppUserState {
-  if (state.reviewedCharacterIds.includes(charId)) return state;
+  const today = getTodayStr();
+  if (state.reviewedCharacterIds.includes(charId)) {
+    // 即使已复习过这个字，也要更新日期（如果日期变了）
+    if (state.chineseReviewDate !== today) {
+      return { ...state, chineseReviewDate: today };
+    }
+    return state;
+  }
   return {
     ...state,
     charactersReviewed: state.charactersReviewed + 1,
     reviewedCharacterIds: [...state.reviewedCharacterIds, charId],
+    chineseReviewDate: today,
   };
 }
 
 export function addMathResult(state: AppUserState, correct: boolean): AppUserState {
+  const today = getTodayStr();
   return {
     ...state,
     mathProblemsSolved: state.mathProblemsSolved + 1,
     correctMathProblems: state.correctMathProblems + (correct ? 1 : 0),
+    mathPracticeDate: today,
   };
 }
 

@@ -336,6 +336,8 @@ export interface AppUserState {
   streakDays: number;
   lastStudyDate: string;
   todayTasksCompleted: string[];
+  chineseReviewDate: string; // 最后一次语文复习日期
+  mathPracticeDate: string;  // 最后一次数学练习日期
   charactersReviewed: number;
   reviewedCharacterIds: string[];
   mathProblemsSolved: number;

@@ -6,7 +6,6 @@ import { achievements } from '@/lib/data';
 import {
   loadUserState,
   saveUserState,
-  completeTodayTask,
   isTodayTaskCompleted,
   addStars,
   addCharacterReviewed,
@@ -20,7 +19,6 @@ import {
 
 interface AppContextType {
   state: AppUserState;
-  completeTask: (taskId: string) => void;
   isTaskCompleted: (taskId: string) => boolean;
   earnStars: (count: number) => void;
   reviewCharacter: (charId: string) => void;
@@ -56,10 +54,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.totalStars, state.streakDays, state.charactersReviewed, state.mathProblemsSolved, state.readingDays, state.perfectQuizzes]);
 
-  const completeTask = useCallback((taskId: string) => {
-    setState(prev => completeTodayTask(prev, taskId));
-  }, []);
-
   const isTaskCompleted = useCallback((taskId: string): boolean => {
     return isTodayTaskCompleted(state, taskId);
   }, [state]);
@@ -92,7 +86,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
     <AppContext.Provider
       value={{
         state,
-        completeTask,
         isTaskCompleted,
         earnStars,
         reviewCharacter,
