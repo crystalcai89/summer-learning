@@ -18,7 +18,7 @@ function AppContent() {
   return (
     <div className="min-h-screen pb-safe relative">
       {/* 半透明遮罩层，让背景图可见但内容可读 */}
-      <div className="absolute inset-0 bg-white/70 backdrop-blur-sm" />
+      <div className="absolute inset-0 bg-white/30 backdrop-blur-sm" />
       <div className="relative z-10 max-w-3xl mx-auto">
         {activeTab === 'home' && <HomePage onNavigate={handleTabChange} />}
         {activeTab === 'chinese' && <ChinesePage />}
