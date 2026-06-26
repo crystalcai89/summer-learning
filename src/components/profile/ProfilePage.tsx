@@ -159,11 +159,16 @@ function ReadingSection() {
   }, [today, bookName, duration, notes, recordReading]);
 
   // 阅读日历数据 - 最近30天
-  const last30Days = Array.from({ length: 30 }, (_, i) => {
-    const d = new Date();
-    d.setDate(d.getDate() - i);
-    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-  }).reverse();
+  const [last30Days, setLast30Days] = useState<string[]>([]);
+
+  useEffect(() => {
+    const days = Array.from({ length: 30 }, (_, i) => {
+      const d = new Date();
+      d.setDate(d.getDate() - i);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }).reverse();
+    setLast30Days(days);
+  }, []);
 
   const readingDates = new Set(state.readingRecords.map(r => r.date));
 

@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useApp } from '@/context/AppContext';
 import type { TabId } from '@/components/BottomNav';
 
@@ -16,18 +16,19 @@ const todayTasks = [
 
 export function HomePage({ onNavigate }: HomePageProps) {
   const { state, isTaskCompleted } = useApp();
+  const [greeting, setGreeting] = useState('你好');
+
+  useEffect(() => {
+    const hour = new Date().getHours();
+    if (hour < 12) setGreeting('早上好');
+    else if (hour < 18) setGreeting('下午好');
+    else setGreeting('晚上好');
+  }, []);
 
   const completedCount = todayTasks.filter(t => isTaskCompleted(t.id)).length;
   const totalCount = todayTasks.length;
   const progress = totalCount > 0 ? (completedCount / totalCount) * 100 : 0;
   const allDone = completedCount === totalCount;
-
-  const getGreeting = () => {
-    const hour = new Date().getHours();
-    if (hour < 12) return '早上好';
-    if (hour < 18) return '下午好';
-    return '晚上好';
-  };
 
   const getTaskStatusHint = (taskId: string) => {
     const today = new Date();
@@ -52,7 +53,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
       {/* 问候区 */}
       <div className="mb-6 animate-slide-in-right">
         <h1 className="text-3xl font-bold text-gray-700">
-          {getGreeting()}，王灿小朋友！ ☀️
+          {greeting}，王灿小朋友！ ☀️
         </h1>
         <p className="text-lg text-gray-400 mt-1">今天也要加油学习哦~</p>
       </div>
