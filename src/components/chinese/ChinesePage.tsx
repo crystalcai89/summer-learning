@@ -279,7 +279,7 @@ function generateQuizItems(mode: 'pinyin-to-hanzi' | 'hanzi-to-pinyin', count: n
 
 function QuizPlay({ mode }: { mode: 'pinyin-to-hanzi' | 'hanzi-to-pinyin' }) {
   const { earnStars, recordPerfectQuiz } = useApp();
-  const [questions] = useState<QuizItem[]>(() => generateQuizItems(mode));
+  const [questions, setQuestions] = useState<QuizItem[]>([]);
   const [currentIdx, setCurrentIdx] = useState(0);
   const [selected, setSelected] = useState<string | null>(null);
   const [correct, setCorrect] = useState(false);
@@ -288,11 +288,13 @@ function QuizPlay({ mode }: { mode: 'pinyin-to-hanzi' | 'hanzi-to-pinyin' }) {
   const [showEncourage, setShowEncourage] = useState(false);
   const [finished, setFinished] = useState(false);
 
-  const q = questions[currentIdx];
-  const prompt = mode === 'pinyin-to-hanzi' ? q.char.pinyin : q.char.hanzi;
+  useEffect(() => {
+    setQuestions(generateQuizItems(mode));
+  }, [mode]);
 
   const handleSelect = useCallback((option: string) => {
-    if (selected !== null) return;
+    if (selected !== null || !questions[currentIdx]) return;
+    const q = questions[currentIdx];
     setSelected(option);
     const isCorrect = option === q.answer;
     setCorrect(isCorrect);
@@ -303,7 +305,7 @@ function QuizPlay({ mode }: { mode: 'pinyin-to-hanzi' | 'hanzi-to-pinyin' }) {
     } else {
       setShowEncourage(true);
     }
-  }, [selected, q.answer]);
+  }, [selected, questions, currentIdx]);
 
   const handleNext = useCallback(() => {
     if (currentIdx < questions.length - 1) {
@@ -321,6 +323,10 @@ function QuizPlay({ mode }: { mode: 'pinyin-to-hanzi' | 'hanzi-to-pinyin' }) {
       setFinished(true);
     }
   }, [currentIdx, questions.length, score, correct, earnStars, recordPerfectQuiz]);
+
+  const q = questions[currentIdx];
+  if (!q) return null;
+  const prompt = mode === 'pinyin-to-hanzi' ? q.char.pinyin : q.char.hanzi;
 
   if (finished) {
     return (

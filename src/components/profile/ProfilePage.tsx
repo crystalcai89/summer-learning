@@ -45,6 +45,12 @@ export function ProfilePage() {
 // ========== 主页 ==========
 function ProfileMain({ onNavigate }: { onNavigate: (view: ProfileView) => void }) {
   const { state } = useApp();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   const unlockedCount = state.unlockedAchievements.length;
   const totalCount = achievements.length;
 
@@ -61,7 +67,7 @@ function ProfileMain({ onNavigate }: { onNavigate: (view: ProfileView) => void }
       {/* 星星统计 */}
       <div className="card-cute p-6 text-center bg-gradient-to-br from-amber-50 to-yellow-50 border-amber-200">
         <span className="text-6xl block mb-2">⭐</span>
-        <p className="text-4xl font-bold text-amber-500 mb-1">{state.totalStars}</p>
+        <p className="text-4xl font-bold text-amber-500 mb-1">{mounted ? state.totalStars : 0}</p>
         <p className="text-lg text-gray-400">累计星星</p>
       </div>
 
@@ -69,17 +75,17 @@ function ProfileMain({ onNavigate }: { onNavigate: (view: ProfileView) => void }
       <div className="grid grid-cols-3 gap-3">
         <div className="card-cute p-4 text-center">
           <span className="text-3xl block mb-1">🔥</span>
-          <p className="text-2xl font-bold text-orange-500">{state.streakDays}</p>
+          <p className="text-2xl font-bold text-orange-500">{mounted ? state.streakDays : 0}</p>
           <p className="text-sm text-gray-400">连续天数</p>
         </div>
         <div className="card-cute p-4 text-center">
           <span className="text-3xl block mb-1">📖</span>
-          <p className="text-2xl font-bold text-sky-500">{state.charactersReviewed}</p>
+          <p className="text-2xl font-bold text-sky-500">{mounted ? state.charactersReviewed : 0}</p>
           <p className="text-sm text-gray-400">复习生字</p>
         </div>
         <div className="card-cute p-4 text-center">
           <span className="text-3xl block mb-1">🔢</span>
-          <p className="text-2xl font-bold text-emerald-500">{state.mathProblemsSolved}</p>
+          <p className="text-2xl font-bold text-emerald-500">{mounted ? state.mathProblemsSolved : 0}</p>
           <p className="text-sm text-gray-400">数学题数</p>
         </div>
       </div>

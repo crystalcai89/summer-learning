@@ -17,12 +17,14 @@ const todayTasks = [
 export function HomePage({ onNavigate }: HomePageProps) {
   const { state, isTaskCompleted } = useApp();
   const [greeting, setGreeting] = useState('你好');
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     const hour = new Date().getHours();
     if (hour < 12) setGreeting('早上好');
     else if (hour < 18) setGreeting('下午好');
     else setGreeting('晚上好');
+    setMounted(true);
   }, []);
 
   const completedCount = todayTasks.filter(t => isTaskCompleted(t.id)).length;
@@ -62,11 +64,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
       <div className="flex items-center gap-4 mb-6">
         <div className="star-counter">
           <span className="text-xl">⭐</span>
-          <span className="star-counter-number">{state.totalStars}</span>
+          <span className="star-counter-number">{mounted ? state.totalStars : 0}</span>
         </div>
         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-orange-50 border-2 border-orange-200">
           <span className="text-xl">🔥</span>
-          <span className="text-2xl font-bold text-orange-500">{state.streakDays}</span>
+          <span className="text-2xl font-bold text-orange-500">{mounted ? state.streakDays : 0}</span>
           <span className="text-sm text-orange-400">天连续</span>
         </div>
       </div>

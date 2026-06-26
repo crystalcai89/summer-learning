@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useEffect } from 'react';
 import { useApp } from '@/context/AppContext';
 import { generateMathQuestions, type MathQuestion as MathQ } from '@/lib/data';
 import { CelebrationEffect } from '@/components/CelebrationEffect';
@@ -55,25 +55,30 @@ export function MathPage() {
 // ========== 数学首页 ==========
 function MathHome({ onStart }: { onStart: (type: MathQ['type']) => void }) {
   const { state } = useApp();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   return (
     <div className="space-y-4">
       {/* 统计 */}
       <div className="card-cute p-5 flex items-center justify-around">
         <div className="text-center">
-          <p className="text-3xl font-bold text-sky-500">{state.mathProblemsSolved}</p>
+          <p className="text-3xl font-bold text-sky-500">{mounted ? state.mathProblemsSolved : 0}</p>
           <p className="text-sm text-gray-400 mt-1">已做题数</p>
         </div>
         <div className="w-px h-12 bg-amber-100" />
         <div className="text-center">
           <p className="text-3xl font-bold text-emerald-500">
-            {state.mathProblemsSolved > 0 ? Math.round((state.correctMathProblems / state.mathProblemsSolved) * 100) : 0}%
+            {mounted && state.mathProblemsSolved > 0 ? Math.round((state.correctMathProblems / state.mathProblemsSolved) * 100) : 0}%
           </p>
           <p className="text-sm text-gray-400 mt-1">正确率</p>
         </div>
         <div className="w-px h-12 bg-amber-100" />
         <div className="text-center">
-          <p className="text-3xl font-bold text-amber-500">⭐ {state.totalStars}</p>
+          <p className="text-3xl font-bold text-amber-500">⭐ {mounted ? state.totalStars : 0}</p>
           <p className="text-sm text-gray-400 mt-1">星星数</p>
         </div>
       </div>
