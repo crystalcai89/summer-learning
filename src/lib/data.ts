@@ -338,6 +338,314 @@ export function generatePatternQuestion(): MathQuestion {
   }
 }
 
+// ==================== 古诗数据 ====================
+export interface PoetryQuestion {
+  id: string;
+  type: 'fill-blank' | 'meaning';
+  question: string;
+  options: string[];
+  answer: string;
+  explanation: string;
+}
+
+export interface Poetry {
+  title: string;
+  author: string;
+  content: string;
+  translation: string;
+}
+
+export const poems: Poetry[] = [
+  {
+    title: '咏鹅',
+    author: '骆宾王',
+    content: '鹅，鹅，鹅，\n曲项向天歌。\n白毛浮绿水，\n红掌拨清波。',
+    translation: '鹅鹅鹅，弯着脖子朝天唱歌。白色的羽毛浮在绿色的水面上，红色的脚掌拨弄着清清的水波。',
+  },
+  {
+    title: '静夜思',
+    author: '李白',
+    content: '床前明月光，\n疑是地上霜。\n举头望明月，\n低头思故乡。',
+    translation: '床前洒满了明亮的月光，好像地上铺了一层白霜。抬起头来望着天上的明月，低下头就想起了自己的家乡。',
+  },
+  {
+    title: '春晓',
+    author: '孟浩然',
+    content: '春眠不觉晓，\n处处闻啼鸟。\n夜来风雨声，\n花落知多少。',
+    translation: '春天睡觉不知不觉天就亮了，到处都能听到小鸟的叫声。昨天夜里刮风下雨，不知道花儿被吹落了多少。',
+  },
+  {
+    title: '悯农（其二）',
+    author: '李绅',
+    content: '锄禾日当午，\n汗滴禾下土。\n谁知盘中餐，\n粒粒皆辛苦。',
+    translation: '农民在正午的太阳下锄地，汗水滴进禾苗下的泥土里。有谁知道碗里的米饭，每一粒都是农民辛辛苦苦种出来的。',
+  },
+  {
+    title: '登鹳雀楼',
+    author: '王之涣',
+    content: '白日依山尽，\n黄河入海流。\n欲穷千里目，\n更上一层楼。',
+    translation: '太阳靠着山慢慢落下，黄河向东流入大海。想要看到更远的风景，就要再登上更高的一层楼。',
+  },
+  {
+    title: '江南',
+    author: '汉乐府',
+    content: '江南可采莲，\n莲叶何田田。\n鱼戏莲叶间，\n鱼戏莲叶东，\n鱼戏莲叶西，\n鱼戏莲叶南，\n鱼戏莲叶北。',
+    translation: '江南水乡可以采莲，莲叶长得非常茂盛。鱼儿在莲叶间嬉戏，一会儿游到东，一会儿游到西，一会儿游到南，一会儿游到北。',
+  },
+  {
+    title: '画',
+    author: '王维',
+    content: '远看山有色，\n近听水无声。\n春去花还在，\n人来鸟不惊。',
+    translation: '远远看去山上有美丽的颜色，走近听水却没有声音。春天过去了花还在开放，人走近了鸟儿也不飞走。（这是一幅画）',
+  },
+  {
+    title: '古朗月行（节选）',
+    author: '李白',
+    content: '小时不识月，\n呼作白玉盘。\n又疑瑶台镜，\n飞在青云端。',
+    translation: '小时候不认识月亮，把它叫做白玉盘子。又怀疑是神仙用的镜子，飞在云彩上面。',
+  },
+];
+
+// 生成古诗练习题
+export function generatePoetryQuestions(count: number = 8): PoetryQuestion[] {
+  const questions: PoetryQuestion[] = [];
+
+  const fillBlankQuestions: PoetryQuestion[] = [
+    {
+      id: 'poetry-1',
+      type: 'fill-blank',
+      question: '床前明月光，疑是地上___。',
+      options: ['霜', '雪', '冰', '雾'],
+      answer: '霜',
+      explanation: '出自李白《静夜思》，意思是月光像地上的白霜。',
+    },
+    {
+      id: 'poetry-2',
+      type: 'fill-blank',
+      question: '举头望明月，低头思___。',
+      options: ['故乡', '亲人', '朋友', '老师'],
+      answer: '故乡',
+      explanation: '出自李白《静夜思》，抬头看月亮，低头想念家乡。',
+    },
+    {
+      id: 'poetry-3',
+      type: 'fill-blank',
+      question: '春眠不觉晓，处处闻___。',
+      options: ['啼鸟', '风声', '雨声', '花香'],
+      answer: '啼鸟',
+      explanation: '出自孟浩然《春晓》，春天到处能听到小鸟的叫声。',
+    },
+    {
+      id: 'poetry-4',
+      type: 'fill-blank',
+      question: '夜来风雨声，花落知___。',
+      options: ['多少', '几何', '几片', '何处'],
+      answer: '多少',
+      explanation: '出自孟浩然《春晓》，不知道花儿被风雨打落了多少。',
+    },
+    {
+      id: 'poetry-5',
+      type: 'fill-blank',
+      question: '锄禾日当午，汗滴___下土。',
+      options: ['禾', '地', '田', '苗'],
+      answer: '禾',
+      explanation: '出自李绅《悯农》，汗水滴在禾苗下的泥土里。',
+    },
+    {
+      id: 'poetry-6',
+      type: 'fill-blank',
+      question: '谁知盘中餐，粒粒皆___。',
+      options: ['辛苦', '劳累', '艰难', '不易'],
+      answer: '辛苦',
+      explanation: '出自李绅《悯农》，每一粒米饭都是农民辛苦种出来的。',
+    },
+    {
+      id: 'poetry-7',
+      type: 'fill-blank',
+      question: '白日依山尽，黄河入___流。',
+      options: ['海', '江', '湖', '河'],
+      answer: '海',
+      explanation: '出自王之涣《登鹳雀楼》，黄河流入大海。',
+    },
+    {
+      id: 'poetry-8',
+      type: 'fill-blank',
+      question: '欲穷千里目，更上一层___。',
+      options: ['楼', '台', '山', '塔'],
+      answer: '楼',
+      explanation: '出自王之涣《登鹳雀楼》，想要看得更远就要再上一层楼。',
+    },
+    {
+      id: 'poetry-9',
+      type: 'fill-blank',
+      question: '鹅，鹅，鹅，曲项向___歌。',
+      options: ['天', '水', '地', '人'],
+      answer: '天',
+      explanation: '出自骆宾王《咏鹅》，鹅弯着脖子朝天唱歌。',
+    },
+    {
+      id: 'poetry-10',
+      type: 'fill-blank',
+      question: '白毛浮___水，红掌拨清波。',
+      options: ['绿', '蓝', '清', '碧'],
+      answer: '绿',
+      explanation: '出自骆宾王《咏鹅》，白色的羽毛浮在绿色的水面上。',
+    },
+    {
+      id: 'poetry-11',
+      type: 'fill-blank',
+      question: '江南可采莲，莲叶何___。',
+      options: ['田田', '圆圆', '青青', '田田'],
+      answer: '田田',
+      explanation: '出自汉乐府《江南》，莲叶长得非常茂盛的样子。',
+    },
+    {
+      id: 'poetry-12',
+      type: 'fill-blank',
+      question: '远看山有色，近听水___。',
+      options: ['无声', '有声', '潺潺', '叮咚'],
+      answer: '无声',
+      explanation: '出自王维《画》，走近听水却没有声音，因为这是一幅画。',
+    },
+    {
+      id: 'poetry-13',
+      type: 'fill-blank',
+      question: '春去花还在，人来鸟___。',
+      options: ['不惊', '飞走', '不惊', '吓跑'],
+      answer: '不惊',
+      explanation: '出自王维《画》，人走近了鸟儿也不飞走，因为这是画中的鸟。',
+    },
+    {
+      id: 'poetry-14',
+      type: 'fill-blank',
+      question: '小时不识月，呼作白玉___。',
+      options: ['盘', '盆', '碗', '杯'],
+      answer: '盘',
+      explanation: '出自李白《古朗月行》，小时候把月亮叫做白玉盘子。',
+    },
+  ];
+
+  const meaningQuestions: PoetryQuestion[] = [
+    {
+      id: 'meaning-1',
+      type: 'meaning',
+      question: '《静夜思》中"疑是地上霜"是什么意思？',
+      options: [
+        '月光照在地上像白霜',
+        '地上真的结了霜',
+        '地上铺了白色的毯子',
+        '天上下起了雪',
+      ],
+      answer: '月光照在地上像白霜',
+      explanation: '诗人把月光比作白霜，形容月光很亮很白。',
+    },
+    {
+      id: 'meaning-2',
+      type: 'meaning',
+      question: '《悯农》告诉我们什么道理？',
+      options: [
+        '粮食来之不易，要珍惜',
+        '农民很辛苦，要帮助',
+        '太阳很热，要防晒',
+        '下雨天不能出门',
+      ],
+      answer: '粮食来之不易，要珍惜',
+      explanation: '这首诗告诉我们每一粒米饭都是农民辛苦种出来的，要珍惜粮食。',
+    },
+    {
+      id: 'meaning-3',
+      type: 'meaning',
+      question: '《登鹳雀楼》"欲穷千里目"是什么意思？',
+      options: [
+        '想要看到更远的地方',
+        '想要走一千里路',
+        '想要看一千只眼睛',
+        '想要爬一千座山',
+      ],
+      answer: '想要看到更远的地方',
+      explanation: '"欲穷千里目"意思是想要看到千里之外的风景。',
+    },
+    {
+      id: 'meaning-4',
+      type: 'meaning',
+      question: '《春晓》写的是什么时候的景象？',
+      options: [
+        '春天的早晨',
+        '夏天的中午',
+        '秋天的傍晚',
+        '冬天的夜晚',
+      ],
+      answer: '春天的早晨',
+      explanation: '"春眠不觉晓"说的是春天睡觉不知不觉天就亮了，写的是春天的早晨。',
+    },
+    {
+      id: 'meaning-5',
+      type: 'meaning',
+      question: '《咏鹅》中"曲项向天歌"的"曲项"是什么意思？',
+      options: [
+        '弯着脖子',
+        '弯曲的道路',
+        '唱歌的声音',
+        '转圈圈',
+      ],
+      answer: '弯着脖子',
+      explanation: '"曲项"就是弯着脖子的意思，描写鹅的优美姿态。',
+    },
+    {
+      id: 'meaning-6',
+      type: 'meaning',
+      question: '《画》中为什么"人来鸟不惊"？',
+      options: [
+        '因为这是一幅画',
+        '因为鸟儿睡着了',
+        '因为鸟儿不怕人',
+        '因为鸟儿生病了',
+      ],
+      answer: '因为这是一幅画',
+      explanation: '画中的鸟不是真的，所以人走近了也不会飞走。',
+    },
+    {
+      id: 'meaning-7',
+      type: 'meaning',
+      question: '《静夜思》表达了诗人什么感情？',
+      options: [
+        '思念家乡',
+        '害怕黑暗',
+        '喜欢月亮',
+        '想睡觉',
+      ],
+      answer: '思念家乡',
+      explanation: '诗人看到月亮就想起了自己的家乡，表达了对家乡的思念。',
+    },
+    {
+      id: 'meaning-8',
+      type: 'meaning',
+      question: '《江南》中"鱼戏莲叶间"的"戏"是什么意思？',
+      options: [
+        '玩耍、嬉戏',
+        '看戏',
+        '游戏比赛',
+        '吃东西',
+      ],
+      answer: '玩耍、嬉戏',
+      explanation: '"戏"是玩耍的意思，描写鱼儿在莲叶间快乐地游来游去。',
+    },
+  ];
+
+  // 合并并随机选择
+  const allQuestions = [...fillBlankQuestions, ...meaningQuestions];
+  const shuffled = shuffleArray(allQuestions);
+
+  for (let i = 0; i < Math.min(count, shuffled.length); i++) {
+    questions.push({
+      ...shuffled[i],
+      id: `${shuffled[i].id}-${Date.now()}-${Math.random()}`,
+    });
+  }
+
+  return questions;
+}
+
 export function generateMathQuestions(type: MathQuestion['type'], count: number = 10): MathQuestion[] {
   const generators: Record<string, () => MathQuestion> = {
     addition: generateAdditionQuestion,
