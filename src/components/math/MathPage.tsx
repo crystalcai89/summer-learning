@@ -8,9 +8,10 @@ import { CelebrationEffect } from '@/components/CelebrationEffect';
 type MathView = 'home' | 'practice';
 
 const mathCategories = [
-  { id: 'mixed' as const, name: '加减混合', emoji: '🧮', desc: '20以内加减法混合练习', color: 'from-sky-50 to-blue-50 border-sky-200' },
-  { id: 'addition' as const, name: '加法练习', emoji: '➕', desc: '20以内加法', color: 'from-emerald-50 to-green-50 border-emerald-200' },
-  { id: 'subtraction' as const, name: '减法练习', emoji: '➖', desc: '20以内减法', color: 'from-amber-50 to-yellow-50 border-amber-200' },
+  { id: 'mixed' as const, name: '加减混合', emoji: '🧮', desc: '100以内加减法混合练习', color: 'from-sky-50 to-blue-50 border-sky-200' },
+  { id: 'continuous' as const, name: '连加连减', emoji: '🔗', desc: '100以内连加连减口算', color: 'from-indigo-50 to-blue-50 border-indigo-200' },
+  { id: 'addition' as const, name: '加法练习', emoji: '➕', desc: '100以内加法', color: 'from-emerald-50 to-green-50 border-emerald-200' },
+  { id: 'subtraction' as const, name: '减法练习', emoji: '➖', desc: '100以内减法', color: 'from-amber-50 to-yellow-50 border-amber-200' },
   { id: 'money' as const, name: '认识人民币', emoji: '💰', desc: '元角分的换算', color: 'from-pink-50 to-rose-50 border-pink-200' },
   { id: 'clock' as const, name: '认识钟表', emoji: '🕐', desc: '学会看时间', color: 'from-purple-50 to-violet-50 border-purple-200' },
   { id: 'pattern' as const, name: '找规律', emoji: '🔍', desc: '发现数字和图形的规律', color: 'from-orange-50 to-amber-50 border-orange-200' },

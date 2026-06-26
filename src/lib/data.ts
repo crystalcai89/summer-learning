@@ -105,7 +105,7 @@ export const characterUnits: CharacterUnit[] = [
 
 export interface MathQuestion {
   id: string;
-  type: 'addition' | 'subtraction' | 'mixed' | 'money' | 'clock' | 'pattern';
+  type: 'addition' | 'subtraction' | 'mixed' | 'continuous' | 'money' | 'clock' | 'pattern';
   question: string;
   options: string[];
   answer: string;
@@ -113,8 +113,8 @@ export interface MathQuestion {
 }
 
 export function generateAdditionQuestion(): MathQuestion {
-  const a = Math.floor(Math.random() * 18) + 2;
-  const b = Math.floor(Math.random() * (20 - a)) + 1;
+  const a = Math.floor(Math.random() * 80) + 10; // 10-89
+  const b = Math.floor(Math.random() * (100 - a)) + 1; // ensure sum <= 100
   const answer = a + b;
   const options = generateOptions(answer);
   return {
@@ -127,8 +127,8 @@ export function generateAdditionQuestion(): MathQuestion {
 }
 
 export function generateSubtractionQuestion(): MathQuestion {
-  const a = Math.floor(Math.random() * 17) + 4;
-  const b = Math.floor(Math.random() * (a - 1)) + 1;
+  const a = Math.floor(Math.random() * 80) + 20; // 20-99
+  const b = Math.floor(Math.random() * (a - 1)) + 1; // 1 to a-1
   const answer = a - b;
   const options = generateOptions(answer);
   return {
@@ -141,21 +141,108 @@ export function generateSubtractionQuestion(): MathQuestion {
 }
 
 export function generateMixedQuestion(): MathQuestion {
-  return Math.random() > 0.5 ? generateAdditionQuestion() : generateSubtractionQuestion();
+  const rand = Math.random();
+  if (rand < 0.33) {
+    return generateAdditionQuestion();
+  } else if (rand < 0.66) {
+    return generateSubtractionQuestion();
+  } else {
+    return generateContinuousQuestion();
+  }
+}
+
+export function generateContinuousQuestion(): MathQuestion {
+  // Generate continuous addition/subtraction (连加连减) within 100
+  const hasThreeNumbers = Math.random() > 0.5;
+  
+  if (hasThreeNumbers) {
+    // Three-number continuous: a + b + c or a - b - c or a + b - c
+    const pattern = Math.floor(Math.random() * 4);
+    let a: number, b: number, c: number, answer: number, question: string;
+    
+    if (pattern === 0) {
+      // a + b + c
+      a = Math.floor(Math.random() * 40) + 10;
+      b = Math.floor(Math.random() * 30) + 10;
+      c = Math.floor(Math.random() * (100 - a - b)) + 1;
+      answer = a + b + c;
+      question = `${a} + ${b} + ${c} = ?`;
+    } else if (pattern === 1) {
+      // a - b - c
+      a = Math.floor(Math.random() * 40) + 60;
+      b = Math.floor(Math.random() * 20) + 10;
+      c = Math.floor(Math.random() * (a - b - 1)) + 1;
+      answer = a - b - c;
+      question = `${a} - ${b} - ${c} = ?`;
+    } else if (pattern === 2) {
+      // a + b - c
+      a = Math.floor(Math.random() * 40) + 20;
+      b = Math.floor(Math.random() * 30) + 10;
+      const sum = a + b;
+      c = Math.floor(Math.random() * (sum - 1)) + 1;
+      answer = sum - c;
+      question = `${a} + ${b} - ${c} = ?`;
+    } else {
+      // a - b + c
+      a = Math.floor(Math.random() * 40) + 50;
+      b = Math.floor(Math.random() * 20) + 10;
+      const diff = a - b;
+      c = Math.floor(Math.random() * (100 - diff)) + 1;
+      answer = diff + c;
+      question = `${a} - ${b} + ${c} = ?`;
+    }
+    
+    const options = generateOptions(answer);
+    return {
+      id: `cont-${Date.now()}-${Math.random()}`,
+      type: 'continuous',
+      question,
+      options,
+      answer: String(answer),
+    };
+  } else {
+    // Two-number continuous with larger numbers
+    const isAddition = Math.random() > 0.5;
+    if (isAddition) {
+      const a = Math.floor(Math.random() * 60) + 20;
+      const b = Math.floor(Math.random() * (100 - a)) + 10;
+      const answer = a + b;
+      const options = generateOptions(answer);
+      return {
+        id: `cont-${Date.now()}-${Math.random()}`,
+        type: 'continuous',
+        question: `${a} + ${b} = ?`,
+        options,
+        answer: String(answer),
+      };
+    } else {
+      const a = Math.floor(Math.random() * 60) + 40;
+      const b = Math.floor(Math.random() * (a - 10)) + 10;
+      const answer = a - b;
+      const options = generateOptions(answer);
+      return {
+        id: `cont-${Date.now()}-${Math.random()}`,
+        type: 'continuous',
+        question: `${a} - ${b} = ?`,
+        options,
+        answer: String(answer),
+      };
+    }
+  }
 }
 
 function generateOptions(correctAnswer: number): string[] {
   const options = new Set<string>();
   options.add(String(correctAnswer));
   while (options.size < 4) {
-    const offset = Math.floor(Math.random() * 5) - 2;
+    const offset = Math.floor(Math.random() * 11) - 5; // -5 to +5
     const wrong = correctAnswer + offset;
-    if (wrong !== correctAnswer && wrong >= 0 && wrong <= 20) {
+    if (wrong !== correctAnswer && wrong >= 0 && wrong <= 100) {
       options.add(String(wrong));
     }
     // If we can't find nearby options, add random
     if (options.size < 4) {
-      const rand = Math.floor(Math.random() * 21);
+      const rand = Math.floor(Math.random() * 101);
       if (rand !== correctAnswer) {
         options.add(String(rand));
       }
@@ -256,6 +343,7 @@ export function generateMathQuestions(type: MathQuestion['type'], count: number 
     addition: generateAdditionQuestion,
     subtraction: generateSubtractionQuestion,
     mixed: generateMixedQuestion,
+    continuous: generateContinuousQuestion,
     money: generateMoneyQuestion,
     clock: generateClockQuestion,
     pattern: generatePatternQuestion,
