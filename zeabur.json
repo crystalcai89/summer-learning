@@ -1,0 +1,11 @@
+{
+  "build": {
+    "command": "pnpm install && pnpm next build"
+  },
+  "start": {
+    "command": "pnpm next start"
+  },
+  "watch": {
+    "ignore": [".next", "node_modules"]
+  }
+}
